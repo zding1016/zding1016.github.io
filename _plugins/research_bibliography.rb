@@ -8,6 +8,7 @@ module Jekyll
 
     def bibliography_tag(entry, index)
       card = Nokogiri::HTML.fragment(super)
+      link_paper_title(card)
       add_paper_links(card, entry)
       author_line = card.at_css(".author")
       return card.to_html unless author_line
@@ -32,6 +33,20 @@ module Jekyll
     end
 
     private
+
+    def link_paper_title(card)
+      title = card.at_css(".title")
+      pdf_link = card.css(".links a[href]").find { |link| link.text.strip == "PDF" }
+      return unless title && pdf_link
+      return if title.at_css("a")
+
+      link = Nokogiri::XML::Node.new("a", card.document)
+      link["href"] = pdf_link["href"]
+      # Retain the title's appearance in both color modes, including on hover.
+      link["style"] = "color: inherit; text-decoration: none;"
+      link.add_child(title.children)
+      title.add_child(link)
+    end
 
     def add_paper_links(card, entry)
       links = card.at_css(".links")
