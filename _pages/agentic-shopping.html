@@ -1,0 +1,45 @@
+---
+layout: null
+permalink: /agentic-shopping.html
+nav: false
+sitemap: true
+# Read the title, authors, year, abstract, and links from working_papers.bib.
+# This standalone page is intentionally unlinked from existing site pages.
+research_key: ding2026agentic
+---
+
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include head.liquid %}
+    <meta name="citation_title" content="{{ page.paper.title | escape }}" />
+    {% for author in page.paper.authors %}
+    <meta name="citation_author" content="{{ author | escape }}" />
+    {% endfor %}
+    <meta name="citation_publication_date" content="{{ page.paper.year | escape }}" />
+    <meta name="citation_pdf_url" content="{{ page.paper.pdf | escape }}" />
+  </head>
+  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+    {% include header.liquid %}
+
+    <div class="container mt-5" role="main">
+      <article class="post" style="padding-bottom: 3rem">
+        <header class="post-header">
+          <h1 class="post-title">{{ page.paper.title | escape }}</h1>
+          <p class="author">{{ page.paper.author_line | escape }}</p>
+          <p class="post-meta">Working paper, {{ page.paper.year | escape }}</p>
+        </header>
+
+        <h2>Abstract</h2>
+        <p class="paper-abstract">{{ page.paper.abstract | escape }}</p>
+        <p>
+          <a href="{{ page.paper.pdf | escape }}">Download PDF</a>
+          {% if page.paper.ssrn != '' %} · <a href="{{ page.paper.ssrn | escape }}">SSRN</a> {% endif %} ·
+          <a href="{{ '/research/' | relative_url }}">Research</a>
+        </p>
+      </article>
+    </div>
+
+    {% include footer.liquid %} {% include scripts.liquid %}
+  </body>
+</html>
