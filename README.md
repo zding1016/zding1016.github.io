@@ -2,7 +2,7 @@
 
 Academic website at [zding1016.github.io](https://zding1016.github.io), built with [al-folio v1 starter](https://github.com/alshedivat/al-folio).
 
-The navigation contains **About** and **Research**.
+The navigation contains **About**, **Research**, and **Misc** (`/misc/`).
 
 ## Edit the site
 
@@ -11,6 +11,7 @@ The navigation contains **About** and **Research**.
 | Name, domain, feature switches, and unpublished files | `_config.yml`                    |
 | About page                                            | `_pages/about.md`                |
 | Research page                                         | `_pages/research.md`             |
+| Misc introduction and ordered ceramics gallery        | `_pages/misc.md`                 |
 | Published papers                                      | `_bibliography/publications.bib` |
 | Paper PDF                                             | `dynamic-policy-evaluation.pdf`  |
 | Social profile examples, currently commented out      | `_data/socials.yml`              |
@@ -22,6 +23,12 @@ The native **Abs** control expands its `abstract`; **PDF** opens `pdf`; **HTML**
 The paper’s title, author order, year, and abstract also appear on its detail page; keep the two sources consistent when updating it. Keep its `citation_*` meta tags in the HTML head.
 
 Jekyll generates `sitemap.xml` and `robots.txt` during the build. This is a root-domain GitHub Pages site, so `_config.yml` must keep `url: https://zding1016.github.io` and `baseurl: ""`. Upstream documentation’s `/al-folio` path applies to the template demonstration site.
+
+### Ceramics gallery
+
+The introduction (`description`) and ordered photo list (`ceramics`) live in `_pages/misc.md`. Keep the original HEIC files in `images/originals/`; this directory is excluded from published output. Web copies live in `images/ceramics/`, using descriptive filename stems with `-800.jpg` and `-2000.jpg` suffixes.
+
+To add a photo, preserve its original, create both JPEG sizes, and add a `ceramics` entry in the desired order with its `image` filename stem and meaningful `alt` text. The gallery uses al-folio’s native click-to-enlarge behavior and displays no visible captions.
 
 ## Preview and validate locally
 

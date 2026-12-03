@@ -254,6 +254,8 @@ exclude:
   - vendor
   - test/
   - requirements.txt
+  # Retain the source ceramics photos locally; publish only the JPEG web copies.
+  - images/originals/
   # Optional pages are retained as examples. Remove an entry here and set that
   # page's nav: true to restore it; see README.md for the related feature flags.
   - _pages/blog.md

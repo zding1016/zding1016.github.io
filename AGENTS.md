@@ -6,9 +6,13 @@ This repository is Ziqian Ding's personal site, not the upstream demonstration
 site. Keep `url: https://zding1016.github.io` and `baseurl: ""`. Build with
 `JEKYLL_ENV=production bundle exec jekyll build` and preview at
 `http://localhost:4000/`; do not pass the upstream `/al-folio` baseurl below.
-Only About and Research are enabled. Keep the optional template content excluded
+About, Research, and Misc (`/misc/`) are enabled. Keep the optional template content excluded
 unless asked to restore it. Preserve the existing paper HTML/PDF URLs and Google
 verification file. See [README.md](README.md) for site maintenance and deployment.
+The Misc introduction and ordered ceramics image list belong in `_pages/misc.md`.
+Keep original HEICs in the unpublished `images/originals/` directory and descriptive
+`-800.jpg`/`-2000.jpg` web copies in `images/ceramics/`; use meaningful alt text,
+native click-to-enlarge behavior, and no visible captions.
 The upstream visual/integration fixtures below target the demo, so validate this
 site's routes, content, and interactions rather than expecting demo snapshots.
 
