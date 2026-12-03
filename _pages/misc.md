@@ -25,8 +25,14 @@ ceramics:
     alt: "Gray speckled ceramic vessel with a flared rim."
   - image: green-dish
     alt: "Green glazed ceramic dish with irregular, wavy edges."
+  - image: leaf-and-flower-dish
+    alt: "Green leaf-shaped ceramic dish with an orange flower in the center."
 
 _styles: |
+  .post .post-header .post-description {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
   .ceramics-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
